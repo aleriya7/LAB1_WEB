@@ -7,46 +7,144 @@
     <link rel="stylesheet" href="src/css/style.css">
 </head>
 <body class="page">
-    <header class="header">
-        <h1 class="header__title">TicketShow</h1>
-        <nav class="nav">
-            <ul class="nav__list">
-                <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
-                <li class="nav__item"><a class="nav__link" href="catalog.html">Афиша</a></li>
-                <li class="nav__item"><a class="nav__link" href="collection.html">Мои билеты (Корзина)</a></li>
-                <li class="nav__item"><a class="nav__link" href="checkout.html">Оформление заказа</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main class="main">
-        <article class="event-detail">
-            <h2 class="event-detail__title">Симфонический оркестр: Музыка из кинофильмов</h2>
-            <img class="event-detail__image" src="https://via.placeholder.com/600x400" alt="Симфонический оркестр крупным планом, дирижер">
-
-            <section class="event-detail__section">
-                <h3 class="event-detail__subtitle">О мероприятии</h3>
-                <p class="event-detail__text">Грандиозное шоу, где прозвучат лучшие саундтреки из фильмов "Интерстеллар", "Гладиатор", "Пираты Карибского моря".</p>
-
-                <h3 class="event-detail__subtitle">Характеристики</h3>
-                <ul class="event-detail__list">
-                    <li class="event-detail__list-item">Место проведения: Большой концертный зал</li>
-                    <li class="event-detail__list-item">Продолжительность: 2 часа 30 минут</li>
-                    <li class="event-detail__list-item">Возрастное ограничение: 6+</li>
+    <div class="layout">
+        <header class="header layout__header">
+            <h1 class="header__title">TicketShow</h1>
+            <nav class="nav" aria-label="Основное меню">
+                <ul class="nav__list">
+                    <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
+                    <li class="nav__item"><a class="nav__link" href="catalog.html">Афиша</a></li>
+                    <li class="nav__item"><a class="nav__link" href="collection.html">Мои билеты (Корзина)</a></li>
+                    <li class="nav__item"><a class="nav__link" href="checkout.html">Оформление заказа</a></li>
                 </ul>
-            </section>
+            </nav>
+        </header>
 
-            <section class="event-detail__section">
-                <h3 class="event-detail__subtitle">Доступные билеты</h3>
-                <p class="event-detail__text">Партер: от 2500 руб.</p>
-                <p class="event-detail__text">Балкон: от 1200 руб.</p>
-                <a class="button button--primary" href="collection.html">Добавить билет в корзину</a>
-            </section>
-        </article>
-    </main>
+        <main class="main layout__main">
+            <article class="event-detail">
+                <h2 class="event-detail__title">Симфонический оркестр: Музыка из кинофильмов</h2>
+                <img class="event-detail__image" src="src/images/orchestra.jpg" alt="Дирижёр и симфонический оркестр на сцене">
 
-    <footer class="footer">
-        <p class="footer__text">&copy; 2026 TicketShow. Все права защищены.</p>
-    </footer>
+                <section class="event-detail__section">
+                    <h3 class="event-detail__subtitle">О мероприятии</h3>
+                    <p class="event-detail__text">Грандиозное шоу, где прозвучат лучшие саундтреки из фильмов "Интерстеллар", "Гладиатор", "Пираты Карибского моря".</p>
+
+                    <h3 class="event-detail__subtitle">Характеристики</h3>
+                    <ul class="event-detail__list">
+                        <li class="event-detail__list-item">Место проведения: Большой концертный зал</li>
+                        <li class="event-detail__list-item">Продолжительность: 2 часа 30 минут</li>
+                        <li class="event-detail__list-item">Возрастное ограничение: 6+</li>
+                    </ul>
+                </section>
+
+                <!-- Схема зала (Вариант 9 - Grid) -->
+                <section class="event-detail__section">
+                    <h3 class="event-detail__subtitle">Схема зала</h3>
+                    <div class="hall-map" role="group" aria-label="Схема мест в зале">
+                        <p class="hall-map__stage">Сцена</p>
+                        <div class="hall-map__rows">
+                            <div class="hall-map__row" role="group" aria-label="Ряд 1">
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="1"
+                                           aria-label="Ряд 1, место 1">
+                                    <span class="hall-map__number">1</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="2"
+                                           aria-label="Ряд 1, место 2">
+                                    <span class="hall-map__number">2</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="3"
+                                           aria-label="Ряд 1, место 3">
+                                    <span class="hall-map__number">3</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="4"
+                                           aria-label="Ряд 1, место 4">
+                                    <span class="hall-map__number">4</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="5"
+                                           aria-label="Ряд 1, место 5, занято" disabled>
+                                    <span class="hall-map__number">5</span>
+                                </label>
+                            </div>
+                            <div class="hall-map__row" role="group" aria-label="Ряд 2">
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="6"
+                                           aria-label="Ряд 2, место 6">
+                                    <span class="hall-map__number">6</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="7"
+                                           aria-label="Ряд 2, место 7">
+                                    <span class="hall-map__number">7</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="8"
+                                           aria-label="Ряд 2, место 8">
+                                    <span class="hall-map__number">8</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="9"
+                                           aria-label="Ряд 2, место 9">
+                                    <span class="hall-map__number">9</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="10"
+                                           aria-label="Ряд 2, место 10">
+                                    <span class="hall-map__number">10</span>
+                                </label>
+                            </div>
+                            <div class="hall-map__row" role="group" aria-label="Ряд 3">
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="11"
+                                           aria-label="Ряд 3, место 11">
+                                    <span class="hall-map__number">11</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="12"
+                                           aria-label="Ряд 3, место 12">
+                                    <span class="hall-map__number">12</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="13"
+                                           aria-label="Ряд 3, место 13">
+                                    <span class="hall-map__number">13</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="14"
+                                           aria-label="Ряд 3, место 14">
+                                    <span class="hall-map__number">14</span>
+                                </label>
+                                <label class="hall-map__seat">
+                                    <input class="hall-map__input" type="radio" name="seat" value="15"
+                                           aria-label="Ряд 3, место 15">
+                                    <span class="hall-map__number">15</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="event-detail__section">
+                    <h3 class="event-detail__subtitle">Доступные билеты</h3>
+                    <p class="event-detail__text">Партер: от 2500 руб.</p>
+                    <p class="event-detail__text">Балкон: от 1200 руб.</p>
+                    <a class="button button--primary" href="collection.html">Добавить билет в корзину</a>
+                </section>
+            </article>
+        </main>
+
+        <aside class="news layout__aside">
+            <h2 class="news__title">О выборе места</h2>
+            <p class="news__text">Номера в схеме идут слева направо. Зачёркнутое место занято.</p>
+        </aside>
+
+        <footer class="footer layout__footer">
+            <p class="footer__text">&copy; 2026 TicketShow. Все права защищены.</p>
+        </footer>
+    </div>
 </body>
 </html>
