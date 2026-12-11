@@ -25,7 +25,10 @@ img {
 }
 
 .page--with-cart-summary {
-  padding-bottom: 120px;
+  $summary-space: 120px;
+  padding-bottom: $summary-space;
+
+  .layout { min-height: calc(100vh - $summary-space); }
 }
 
 a:focus-visible, button:focus-visible, input:focus-visible,

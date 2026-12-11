@@ -20,6 +20,9 @@ img {
 .page--with-cart-summary {
   padding-bottom: 120px;
 }
+.page--with-cart-summary .layout {
+  min-height: calc(100vh - 120px);
+}
 
 a:focus-visible, button:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible {
