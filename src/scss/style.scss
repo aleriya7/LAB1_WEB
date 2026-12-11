@@ -24,11 +24,8 @@ img {
   display: block;
 }
 
-.page--with-cart-summary {
-  $summary-space: 120px;
-  padding-bottom: $summary-space;
-
-  .layout { min-height: calc(100vh - $summary-space); }
+.page--with-cart-summary .layout {
+  padding-bottom: 120px;
 }
 
 a:focus-visible, button:focus-visible, input:focus-visible,

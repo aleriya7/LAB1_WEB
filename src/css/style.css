@@ -17,11 +17,8 @@ img {
   display: block;
 }
 
-.page--with-cart-summary {
-  padding-bottom: 120px;
-}
 .page--with-cart-summary .layout {
-  min-height: calc(100vh - 120px);
+  padding-bottom: 120px;
 }
 
 a:focus-visible, button:focus-visible, input:focus-visible,
