@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Афиша - TicketShow</title>
     <link rel="stylesheet" href="src/css/style.css">
+    <script src="src/js/main.js" defer></script>
 </head>
 <body class="page">
     <div class="layout">
@@ -22,34 +23,9 @@
 
         <main class="main layout__main">
             <section class="catalog">
-                <h2 class="catalog__title">Концерты в этом месяце</h2>
+                <h2 class="catalog__title">Концерты</h2>
 
-                <!-- Сетка карточек -->
-                <div class="catalog__grid">
-                    <!-- Обычная карточка -->
-                    <article class="event-card">
-                        <div class="event-card__image-wrapper">
-                            <img class="event-card__image" src="src/images/orchestra.jpg" alt="Выступление симфонического оркестра на сцене">
-                        </div>
-                        <h3 class="event-card__title">Симфонический оркестр: Музыка из кинофильмов</h3>
-                        <p class="event-card__info">Дата: 15 ноября 2026</p>
-                        <p class="event-card__info">Жанр: Классика / Саундтреки</p>
-                        <a class="button button--primary event-card__link" href="detail.html">Подробнее и купить билет</a>
-                    </article>
-
-                    <!-- Распроданная карточка (Вариант 9) -->
-                    <article class="event-card event-card--sold-out">
-                        <div class="event-card__image-wrapper">
-                            <img class="event-card__image" src="src/images/rock.jpg" alt="Рок-группа выступает перед большой аудиторией">
-                            <div class="event-card__overlay">
-                                <span class="event-card__overlay-text">Билетов нет</span>
-                            </div>
-                        </div>
-                        <h3 class="event-card__title">Группа «Нервы» — большой сольный концерт</h3>
-                        <p class="event-card__info">Дата: 22 ноября 2026</p>
-                        <p class="event-card__info">Жанр: Рок / Альтернатива</p>
-                    </article>
-                </div>
+                <div class="catalog__grid" id="catalog-container"></div>
             </section>
         </main>
 
