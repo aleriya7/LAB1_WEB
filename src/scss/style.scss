@@ -282,43 +282,29 @@ select:focus-visible, textarea:focus-visible {
   }
 
   &__seat {
-    position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-  }
-
-  &__input {
-    position: absolute;
-    margin: 0;
-    opacity: 0;
-  }
-
-  &__number {
-    display: block;
-    width: 100%;
-    padding: $spacing-sm 0;
+    min-height: 54px;
+    padding: $spacing-xs 0;
     border: 1px solid #84728c;
     border-radius: 4px;
     background-color: $color-surface;
-    text-align: center;
+    color: $color-text;
+    font: inherit;
     cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background-color: #f0e4f7;
+    }
   }
 
-  &__input:checked + &__number {
-    background-color: $color-primary;
-    color: $color-surface;
-  }
+  &__status { font-size: 10px; }
 
-  &__input:focus-visible + &__number {
-    outline: 3px solid $color-primary-dark;
-    outline-offset: 1px;
-  }
-
-  &__input:disabled + &__number {
+  &__seat:disabled {
     background-color: #dedbe0;
     color: #454045;
-    text-decoration: line-through;
     cursor: default;
   }
 }
@@ -351,14 +337,8 @@ select:focus-visible, textarea:focus-visible {
   flex-basis: 100%;
 }
 
-.cart__quantity {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: $spacing-sm;
-}
-
 .cart__btn {
+  padding: 0 $spacing-sm;
   min-width: 36px;
   min-height: 36px;
   font: inherit;
@@ -464,4 +444,9 @@ select:focus-visible, textarea:focus-visible {
     flex-wrap: wrap;
     gap: $spacing-md;
   }
+}
+
+#profile-list {
+  padding-left: $spacing-md;
+  overflow-wrap: anywhere;
 }

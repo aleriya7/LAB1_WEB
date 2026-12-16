@@ -245,8 +245,13 @@
     }
 
     function renderCatalog(container, data) {
+        const tickets = readStoredList(ticketStorageKey);
+        container.replaceChildren();
+
         for (const item of data) {
             const event = new Event(item);
+            const reserved = tickets.filter((ticket) => ticket.eventId === event.id);
+            event.availableSeats -= reserved.length;
             container.append(event.render());
         }
     }
@@ -262,6 +267,13 @@
 
     if (catalog) {
         renderCatalog(catalog, eventData);
+
+        window.addEventListener('storage', (event) => {
+            if (event.key === ticketStorageKey) {
+                renderCatalog(catalog, eventData);
+            }
+        });
+
         const rockRevenue = getRockRevenue(eventData);
         console.log(`Потенциальная выручка по жанру «Рок»: ${rockRevenue} руб.`);
     }

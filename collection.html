@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Корзина билетов - TicketShow</title>
     <link rel="stylesheet" href="src/css/style.css">
+    <script src="src/js/storage.js" defer></script>
     <script src="src/js/main.js" defer></script>
+    <script src="src/js/cart.js" defer></script>
 </head>
 <body class="page page--with-cart-summary">
     <div class="layout">
@@ -17,6 +19,7 @@
                     <li class="nav__item"><a class="nav__link" href="catalog.html">Афиша</a></li>
                     <li class="nav__item"><a class="nav__link" href="collection.html" aria-current="page">Мои билеты (Корзина)</a></li>
                     <li class="nav__item"><a class="nav__link" href="checkout.html">Оформление заказа</a></li>
+                    <li class="nav__item"><a class="nav__link" href="registration.html">Регистрация</a></li>
                 </ul>
             </nav>
         </header>
@@ -25,32 +28,9 @@
             <section class="cart">
                 <h2 class="cart__title">Ваша корзина билетов</h2>
 
-                <ul class="cart__list">
-                    <li class="cart__item">
-                        <div class="cart__info">
-                            <span class="cart__name">Симфонический оркестр (15.11.2026)</span>
-                            <span class="cart__seat">Партер, ряд 3, место 12</span>
-                        </div>
-                        <div class="cart__quantity">
-                            <button class="cart__btn" type="button" aria-label="Уменьшить количество, место 12">−</button>
-                            <span class="cart__count" aria-live="polite">1</span>
-                            <button class="cart__btn" type="button" aria-label="Увеличить количество, место 12">+</button>
-                        </div>
-                        <div class="cart__price">2500 руб.</div>
-                    </li>
-                    <li class="cart__item">
-                        <div class="cart__info">
-                            <span class="cart__name">Симфонический оркестр (15.11.2026)</span>
-                            <span class="cart__seat">Партер, ряд 3, место 13</span>
-                        </div>
-                        <div class="cart__quantity">
-                            <button class="cart__btn" type="button" aria-label="Уменьшить количество, место 13">−</button>
-                            <span class="cart__count" aria-live="polite">1</span>
-                            <button class="cart__btn" type="button" aria-label="Увеличить количество, место 13">+</button>
-                        </div>
-                        <div class="cart__price">2500 руб.</div>
-                    </li>
-                </ul>
+                <p id="cart-empty">Корзина пуста. <a href="detail.html">Выбрать место</a></p>
+                <ul class="cart__list"></ul>
+                <p id="cart-status" role="status"></p>
             </section>
         </main>
 
@@ -67,10 +47,11 @@
     <!-- Фиксированная панель (Вариант 9) -->
     <div class="cart-summary">
         <div class="cart-summary__inner">
-            <p class="cart-summary__text" aria-live="polite">Итого: 5000 руб.</p>
-            <a class="button button--primary" href="checkout.html">Оформить заказ</a>
+            <p class="cart-summary__text" aria-live="polite">Итого: 0 руб.</p>
+            <span id="cart-checkout" hidden>
+                <a class="button button--primary" href="checkout.html">Оформить заказ</a>
+            </span>
         </div>
     </div>
-    <script src="src/js/cart.js"></script>
 </body>
 </html>

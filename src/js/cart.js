@@ -1,33 +1,77 @@
-const tickets = document.querySelectorAll('.cart__item');
-const summary = document.querySelector('.cart-summary__text');
-const ticketPrice = 2500;
+'use strict';
 
-function updateTicket(ticket, change) {
-    const count = ticket.querySelector('.cart__count');
-    const quantity = Number(count.textContent) + change;
+const cartList = document.querySelector('.cart__list');
+const cartEmpty = document.querySelector('#cart-empty');
+const cartStatus = document.querySelector('#cart-status');
+const cartCheckout = document.querySelector('#cart-checkout');
+const cartSummary = document.querySelector('.cart-summary__text');
 
-    if (quantity < 1) {
+function renderCart(tickets) {
+    cartList.replaceChildren();
+    cartEmpty.hidden = tickets.length > 0;
+    cartCheckout.hidden = tickets.length === 0;
+
+    for (const ticket of tickets) {
+        const item = document.createElement('li');
+        item.className = 'cart__item';
+
+        const info = document.createElement('div');
+        info.className = 'cart__info';
+        const artist = document.createElement('span');
+        artist.className = 'cart__name';
+        artist.textContent = ticket.artist;
+        const seat = document.createElement('span');
+        seat.className = 'cart__seat';
+        seat.textContent = `Партер, ряд ${ticket.row}, место ${ticket.seat}`;
+        info.append(artist, seat);
+
+        const remove = document.createElement('button');
+        remove.className = 'cart__btn';
+        remove.type = 'button';
+        remove.textContent = 'Удалить';
+        remove.dataset.eventId = ticket.eventId;
+        remove.dataset.id = ticket.seat;
+        remove.setAttribute('aria-label', `Удалить билет, ряд ${ticket.row}, место ${ticket.seat}`);
+
+        const price = document.createElement('span');
+        price.className = 'cart__price';
+        price.textContent = `${ticket.price} руб.`;
+
+        item.append(info, remove, price);
+        cartList.append(item);
+    }
+
+    const total = tickets.reduce((sum, ticket) => sum + ticket.price, 0);
+    cartSummary.textContent = `Итого: ${total} руб.`;
+}
+
+cartList.addEventListener('click', (event) => {
+    const remove = event.target.closest('.cart__btn');
+    if (!remove) {
         return;
     }
 
-    count.textContent = quantity;
-    ticket.querySelector('.cart__price').textContent = quantity * ticketPrice + ' руб.';
+    const tickets = readStoredList(ticketStorageKey).filter((ticket) => {
+        return ticket.eventId !== Number(remove.dataset.eventId) || ticket.seat !== Number(remove.dataset.id);
+    });
 
-    let total = 0;
-    for (const item of tickets) {
-        total += Number(item.querySelector('.cart__count').textContent) * ticketPrice;
+    if (!saveStoredList(ticketStorageKey, tickets)) {
+        cartStatus.textContent = 'Не удалось удалить билет из корзины.';
+        return;
     }
-    summary.textContent = 'Итого: ' + total + ' руб.';
-}
 
-for (const ticket of tickets) {
-    const buttons = ticket.querySelectorAll('.cart__btn');
+    renderCart(tickets);
+    cartStatus.textContent = `Билет на место ${remove.dataset.id} удалён.`;
 
-    buttons[0].onclick = function () {
-        updateTicket(ticket, -1);
-    };
+    const nextButton = cartList.querySelector('.cart__btn') || cartEmpty.querySelector('a');
+    nextButton.focus();
+});
 
-    buttons[1].onclick = function () {
-        updateTicket(ticket, 1);
-    };
-}
+renderCart(readStoredList(ticketStorageKey));
+
+window.addEventListener('storage', (event) => {
+    if (event.key === ticketStorageKey) {
+        renderCart(readStoredList(ticketStorageKey));
+        cartStatus.textContent = '';
+    }
+});
