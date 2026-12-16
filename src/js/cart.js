@@ -24,6 +24,12 @@ function renderCart(tickets) {
         seat.className = 'cart__seat';
         seat.textContent = `Партер, ряд ${ticket.row}, место ${ticket.seat}`;
         info.append(artist, seat);
+        if (ticket.date) {
+            const date = document.createElement('span');
+            date.className = 'cart__seat';
+            date.textContent = ticket.date;
+            info.append(date);
+        }
 
         const remove = document.createElement('button');
         remove.className = 'cart__btn';
@@ -51,7 +57,7 @@ cartList.addEventListener('click', (event) => {
         return;
     }
 
-    const tickets = readStoredList(ticketStorageKey).filter((ticket) => {
+    const tickets = readCartTickets().filter((ticket) => {
         return ticket.eventId !== Number(remove.dataset.eventId) || ticket.seat !== Number(remove.dataset.id);
     });
 
@@ -67,11 +73,11 @@ cartList.addEventListener('click', (event) => {
     nextButton.focus();
 });
 
-renderCart(readStoredList(ticketStorageKey));
+renderCart(readCartTickets());
 
 window.addEventListener('storage', (event) => {
-    if (event.key === ticketStorageKey) {
-        renderCart(readStoredList(ticketStorageKey));
+    if (event.key === ticketStorageKey || event.key === orderStorageKey) {
+        renderCart(readCartTickets());
         cartStatus.textContent = '';
     }
 });

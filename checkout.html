@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Оформление билета - TicketShow</title>
     <link rel="stylesheet" href="src/css/style.css">
-    <script src="src/js/main.js" defer></script>
+    <script src="src/js/storage.js" defer></script>
+    <script src="src/js/checkout.js" defer></script>
 </head>
 <body class="page">
     <div class="layout">
@@ -24,65 +25,54 @@
 
         <main class="main layout__main">
             <section class="checkout">
-                <h2 class="checkout__title">Оформление билета</h2>
+                <h2 class="checkout__title">Оформление заказа</h2>
+                <p id="checkout-empty" hidden>Корзина пуста. <a href="catalog.html">Выбрать концерт</a></p>
+                <p id="checkout-status" role="status"></p>
 
-                <form class="form" action="/submit-order" method="POST">
-                    <div class="form__field">
-                        <label class="form__label" for="fullName">ФИО зрителя:</label>
-                        <input class="form__input" type="text" id="fullName" name="fullName" required minlength="5" placeholder="Иванов Иван Иванович">
-                    </div>
-
-                    <div class="form__field">
-                        <label class="form__label" for="emailAddr">Email для отправки билета:</label>
-                        <input class="form__input" type="email" id="emailAddr" name="emailAddr" required placeholder="example@mail.ru">
-                    </div>
-
-                    <div class="form__field">
-                        <label class="form__label" for="phone">Контактный телефон (11 цифр):</label>
-                        <input class="form__input" type="tel" id="phone" name="phone" required pattern="[0-9]{11}" placeholder="89001234567">
-                    </div>
-
-                    <div class="form__field">
-                        <label class="form__label" for="deliveryMethod">Способ получения:</label>
-                        <select class="form__select" id="deliveryMethod" name="deliveryMethod" required>
-                            <option value="">-- Выберите способ --</option>
-                            <option value="electronic">Электронный билет</option>
-                            <option value="box_office">В кассе</option>
-                        </select>
-                    </div>
-
-                    <div class="form__field">
-                        <label class="form__label" for="comments">Комментарий к заказу:</label>
-                        <textarea class="form__textarea" id="comments" name="comments" rows="4" maxlength="300" placeholder="Напишите ваши пожелания..."></textarea>
-                    </div>
-
-                    <fieldset class="form__radio-group">
-                        <legend class="form__radio-title">Способ оплаты</legend>
-                        <div class="form__radio-options">
-                            <label class="form__radio-item">
-                                <input type="radio" id="payCard" name="paymentMethod" value="card" required>
-                                Банковской картой онлайн
-                            </label>
-                            <label class="form__radio-item">
-                                <input type="radio" id="paySbp" name="paymentMethod" value="sbp" required>
-                                Через СБП
-                            </label>
+                <div id="checkout-purchase" hidden>
+                    <h3>Билеты в заказе</h3>
+                    <ul id="checkout-tickets"></ul>
+                    <p id="checkout-total"></p>
+                    <form class="form" id="checkout-form">
+                        <div class="form__field">
+                            <label class="form__label" for="fullName">ФИО зрителя:</label>
+                            <input class="form__input" type="text" id="fullName" name="fullName" required minlength="5" placeholder="Иванов Иван Иванович">
                         </div>
-                    </fieldset>
 
-                    <label class="form__checkbox-item">
-                        <input type="checkbox" id="rulesAccept" name="rulesAccept" required>
-                        Я согласен с правилами возврата билетов
-                    </label>
+                        <div class="form__field">
+                            <label class="form__label" for="emailAddr">Электронная почта:</label>
+                            <input class="form__input" type="email" id="emailAddr" name="emailAddr" required placeholder="example@mail.ru">
+                        </div>
 
-                    <button class="button button--primary form__submit" type="submit">Оформить заказ</button>
-                </form>
+                        <div class="form__field">
+                            <label class="form__label" for="phone">Контактный телефон (11 цифр):</label>
+                            <input class="form__input" type="tel" id="phone" name="phone" required pattern="[0-9]{11}" placeholder="89001234567">
+                        </div>
+
+                        <div class="form__field">
+                            <label class="form__label" for="comments">Комментарий к заказу:</label>
+                            <textarea class="form__textarea" id="comments" name="comments" rows="4" maxlength="300" placeholder="Напишите ваши пожелания..."></textarea>
+                        </div>
+
+                        <label class="form__checkbox-item">
+                            <input type="checkbox" id="rulesAccept" name="rulesAccept" required>
+                            Я проверил данные заказа
+                        </label>
+
+                        <button class="button button--primary form__submit" type="submit">Оформить заказ</button>
+                    </form>
+                </div>
+
+                <section id="order-history" hidden>
+                    <h3>Мои заказы</h3>
+                    <div id="order-list"></div>
+                </section>
             </section>
         </main>
 
         <aside class="news layout__aside">
-            <h2 class="news__title">Получение билетов</h2>
-            <p class="news__text">Электронный билет можно показать с экрана телефона. При получении в кассе понадобится номер заказа.</p>
+            <h2 class="news__title">Учебная покупка</h2>
+            <p class="news__text">После оформления билеты появятся в разделе «Мои заказы» в этом браузере. Деньги не списываются.</p>
         </aside>
 
         <footer class="footer layout__footer">
