@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Афиша - TicketShow</title>
-    <link rel="stylesheet" href="src/css/style.css">
-    <script src="src/js/storage.js" defer></script>
-    <script src="src/js/events.js" defer></script>
-    <script src="src/js/main.js" defer></script>
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page">
     <div class="layout">
@@ -25,6 +22,13 @@
         </header>
 
         <main class="main layout__main">
+            <p id="network-loading" role="status" hidden>Загрузка данных…</p>
+            <div id="network-error" role="alert" hidden>
+                <p id="network-error-text"></p>
+                <span id="network-retry" hidden>
+                    <button class="button button--primary" type="button">Повторить загрузку</button>
+                </span>
+            </div>
             <section class="catalog">
                 <h2 class="catalog__title">Концерты</h2>
 

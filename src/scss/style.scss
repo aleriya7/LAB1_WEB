@@ -450,3 +450,20 @@ select:focus-visible, textarea:focus-visible {
   padding-left: $spacing-md;
   overflow-wrap: anywhere;
 }
+
+#network-loading, #network-error {
+  padding: $spacing-md;
+  margin-bottom: $spacing-md;
+  border-radius: $radius;
+  background-color: $color-surface;
+}
+
+#network-error {
+  border-left: 4px solid #a31515;
+  color: #a31515;
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

@@ -1,10 +1,10 @@
 'use strict';
 
-const profileStorageKey = 'ticketshow.profiles';
-const ticketStorageKey = 'ticketshow.cart';
-const orderStorageKey = 'ticketshow.orders';
+export const profileStorageKey = 'ticketshow.profiles';
+export const ticketStorageKey = 'ticketshow.cart';
+export const orderStorageKey = 'ticketshow.orders';
 
-function readStoredList(key) {
+export function readStoredList(key) {
     try {
         const saved = JSON.parse(localStorage.getItem(key));
         return Array.isArray(saved) ? saved : [];
@@ -13,7 +13,7 @@ function readStoredList(key) {
     }
 }
 
-function saveStoredList(key, list) {
+export function saveStoredList(key, list) {
     try {
         localStorage.setItem(key, JSON.stringify(list));
         return true;
@@ -22,16 +22,15 @@ function saveStoredList(key, list) {
     }
 }
 
-function readPurchasedTickets() {
+export function getPurchasedTickets(orders) {
     const tickets = [];
-    for (const order of readStoredList(orderStorageKey)) {
+    for (const order of orders) {
         tickets.push(...order.tickets);
     }
     return tickets;
 }
 
-function readCartTickets() {
-    const purchased = readPurchasedTickets();
+export function readCartTickets(purchased = []) {
     return readStoredList(ticketStorageKey).filter((ticket) => {
         return !purchased.some((sold) => sold.eventId === ticket.eventId && sold.seat === ticket.seat);
     });

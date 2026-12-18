@@ -1,15 +1,30 @@
-'use strict';
+import { getEvents, getOrders } from './api.js';
+import { readCartTickets, getPurchasedTickets, saveStoredList, ticketStorageKey, orderStorageKey } from './storage.js';
+import { setLoading, showRequestError, clearRequestError } from './ui.js';
 
-const eventId = new URLSearchParams(window.location.search).get('id');
-const concert = eventData.find((item) => item.id === Number(eventId === null ? 1 : eventId));
+export async function initHall() {
+    setLoading(true);
+    clearRequestError();
 
-if (concert) {
-    showConcert(concert);
-} else {
-    document.querySelector('#event-missing').hidden = false;
+    try {
+        const events = await getEvents();
+        const orders = await getOrders();
+        const eventId = new URLSearchParams(window.location.search).get('id');
+        const concert = events.find((item) => item.id === Number(eventId === null ? 1 : eventId));
+
+        if (concert) {
+            showConcert(concert, getPurchasedTickets(orders));
+        } else {
+            document.querySelector('#event-missing').hidden = false;
+        }
+    } catch (error) {
+        showRequestError(error, 'Не удалось загрузить данные концерта.', initHall);
+    } finally {
+        setLoading(false);
+    }
 }
 
-function showConcert(concert) {
+function showConcert(concert, purchased) {
     document.title = concert.artist + ' — TicketShow';
     document.querySelector('#event-title').textContent = concert.artist;
     document.querySelector('#event-description').textContent = concert.description;
@@ -93,8 +108,8 @@ function showConcert(concert) {
             return;
         }
 
-        const tickets = readCartTickets();
-        const occupiedTickets = tickets.concat(readPurchasedTickets());
+        const tickets = readCartTickets(purchased);
+        const occupiedTickets = tickets.concat(purchased);
         const seatNumber = Number(seat.dataset.id);
         const existing = occupiedTickets.find((ticket) => {
             return ticket.eventId === concert.id && ticket.seat === seatNumber;
@@ -127,11 +142,16 @@ function showConcert(concert) {
     });
 
     createHallSeats();
-    renderHall(readCartTickets().concat(readPurchasedTickets()));
+    renderHall(readCartTickets(purchased).concat(purchased));
 
-    window.addEventListener('storage', (event) => {
+    window.addEventListener('storage', async (event) => {
         if (event.key === ticketStorageKey || event.key === orderStorageKey) {
-            renderHall(readCartTickets().concat(readPurchasedTickets()));
+            try {
+                purchased = getPurchasedTickets(await getOrders());
+                renderHall(readCartTickets(purchased).concat(purchased));
+            } catch (error) {
+                showRequestError(error, 'Не удалось обновить занятые места.');
+            }
             hallStatus.textContent = '';
         }
     });
