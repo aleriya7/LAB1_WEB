@@ -75,79 +75,6 @@ select:focus-visible, textarea:focus-visible {
   }
 }
 
-// 3. БАЗОВЫЕ БЛОКИ
-.header {
-  padding: $spacing-md;
-  background-color: $color-surface;
-  border-radius: $radius;
-  box-shadow: $shadow;
-
-  &__title {
-    margin: 0 0 $spacing-md;
-    font-size: 22px;
-    color: $color-primary;
-  }
-}
-
-.footer {
-  padding: $spacing-md;
-  background-color: $color-primary;
-  color: #ffffff;
-  text-align: center;
-  border-radius: $radius;
-
-  &__text {
-    margin: 0;
-    font-size: 14px;
-  }
-}
-
-// 4. МИКРОСЕТКИ (Flexbox)
-.nav__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-sm;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nav__link {
-  display: inline-block;
-  padding: $spacing-xs $spacing-sm;
-  color: $color-text;
-  text-decoration: none;
-  border-radius: $radius;
-  transition: background-color $transition;
-
-  &:hover, &[aria-current="page"] {
-    background-color: #f0e4f7;
-    color: $color-primary-dark;
-  }
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: $spacing-sm $spacing-lg;
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: bold;
-  text-align: center;
-  text-decoration: none;
-  border: 2px solid transparent;
-  border-radius: $radius;
-  cursor: pointer;
-  transition: background-color $transition;
-
-  &--primary {
-    background-color: $color-primary;
-    color: #ffffff;
-    &:hover { background-color: $color-primary-dark; }
-  }
-}
-
 // 5. КОНТЕНТ (Главная, Афиша, Форма)
 .hero, .features, .news, .catalog, .event-detail, .checkout, .cart {
   padding: $spacing-md;
@@ -435,7 +362,7 @@ select:focus-visible, textarea:focus-visible {
 }
 
 @media (min-width: 1200px) {
-  .header, .hero, .features, .news, .catalog, .event-detail, .checkout, .cart {
+  .hero, .features, .news, .catalog, .event-detail, .checkout, .cart {
     padding: $spacing-lg;
   }
 
@@ -461,9 +388,4 @@ select:focus-visible, textarea:focus-visible {
 #network-error {
   border-left: 4px solid #a31515;
   color: #a31515;
-}
-
-.button:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
 }

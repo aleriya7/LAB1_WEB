@@ -4,65 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мероприятие - TicketShow</title>
+    <link rel="icon" href="data:,">
     <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page">
-    <div class="layout">
-        <header class="header layout__header">
-            <h1 class="header__title">TicketShow</h1>
-            <nav class="nav" aria-label="Основное меню">
-                <ul class="nav__list">
-                    <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
-                    <li class="nav__item"><a class="nav__link" href="catalog.html">Афиша</a></li>
-                    <li class="nav__item"><a class="nav__link" href="collection.html">Мои билеты (Корзина)</a></li>
-                    <li class="nav__item"><a class="nav__link" href="checkout.html">Оформление заказа</a></li>
-                    <li class="nav__item"><a class="nav__link" href="registration.html">Регистрация</a></li>
-                </ul>
-            </nav>
-        </header>
-
-        <main class="main layout__main">
-            <p id="network-loading" role="status" hidden>Загрузка данных…</p>
-            <div id="network-error" role="alert" hidden>
-                <p id="network-error-text"></p>
-                <span id="network-retry" hidden>
-                    <button class="button button--primary" type="button">Повторить загрузку</button>
-                </span>
-            </div>
-            <article class="event-detail" id="event-detail">
-                <h2 class="event-detail__title" id="event-title">Мероприятие</h2>
-                <p id="event-missing" hidden>Мероприятие не найдено. <a href="catalog.html">Вернуться в афишу</a></p>
-
-                <div id="event-content" hidden>
-                    <img class="event-detail__image" id="event-image" alt="">
-                    <section class="event-detail__section">
-                        <h3 class="event-detail__subtitle">О мероприятии</h3>
-                        <p class="event-detail__text" id="event-description"></p>
-                        <ul class="event-detail__list" id="event-facts"></ul>
-                    </section>
-
-                    <section class="event-detail__section">
-                        <h3 class="event-detail__subtitle">Билеты и схема зала</h3>
-                        <p id="event-availability"></p>
-                        <div class="hall-map" role="group" aria-label="Схема мест">
-                            <p class="hall-map__stage">Сцена</p>
-                            <div class="hall-map__rows"></div>
-                        </div>
-                        <p id="hall-status" role="status"></p>
-                        <a class="button button--primary" href="collection.html">Перейти в корзину</a>
-                    </section>
-                </div>
-            </article>
-        </main>
-
-        <aside class="news layout__aside">
-            <h2 class="news__title">О выборе места</h2>
-            <p class="news__text">Нажмите на свободное место, чтобы добавить билет в корзину.</p>
-        </aside>
-
-        <footer class="footer layout__footer">
-            <p class="footer__text">&copy; 2026 TicketShow. Все права защищены.</p>
-        </footer>
-    </div>
+    <div id="app"></div>
 </body>
 </html>

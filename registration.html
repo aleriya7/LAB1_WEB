@@ -4,52 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Регистрация - TicketShow</title>
+    <link rel="icon" href="data:,">
     <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page">
-    <div class="layout">
-        <header class="header layout__header">
-            <h1 class="header__title">TicketShow</h1>
-            <nav class="nav" aria-label="Основное меню">
-                <ul class="nav__list">
-                    <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
-                    <li class="nav__item"><a class="nav__link" href="catalog.html">Афиша</a></li>
-                    <li class="nav__item"><a class="nav__link" href="collection.html">Мои билеты (Корзина)</a></li>
-                    <li class="nav__item"><a class="nav__link" href="checkout.html">Оформление заказа</a></li>
-                    <li class="nav__item"><a class="nav__link" href="registration.html" aria-current="page">Регистрация</a></li>
-                </ul>
-            </nav>
-        </header>
-
-        <main class="main layout__main">
-            <section class="checkout">
-                <h2 class="checkout__title">Регистрация</h2>
-                <form class="form" id="registration-form">
-                    <div class="form__field">
-                        <label class="form__label" for="profile-name">Имя</label>
-                        <input class="form__input" id="profile-name" name="name" required
-                               maxlength="80" autocomplete="name">
-                    </div>
-                    <div class="form__field">
-                        <label class="form__label" for="profile-email">Электронная почта</label>
-                        <input class="form__input" id="profile-email" name="email" type="email" required
-                               maxlength="120" autocomplete="email">
-                    </div>
-                    <button class="button button--primary form__submit" type="submit">Зарегистрироваться</button>
-                </form>
-                <p id="registration-status" role="status"></p>
-            </section>
-        </main>
-
-        <aside class="news layout__aside">
-            <h2 class="news__title">Сохранённые профили</h2>
-            <p id="profile-empty">Профилей пока нет.</p>
-            <ul id="profile-list"></ul>
-        </aside>
-
-        <footer class="footer layout__footer">
-            <p class="footer__text">&copy; 2026 TicketShow. Все права защищены.</p>
-        </footer>
-    </div>
+    <div id="app"></div>
 </body>
 </html>

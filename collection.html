@@ -4,58 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Корзина билетов - TicketShow</title>
+    <link rel="icon" href="data:,">
     <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page page--with-cart-summary">
-    <div class="layout">
-        <header class="header layout__header">
-            <h1 class="header__title">TicketShow</h1>
-            <nav class="nav" aria-label="Основное меню">
-                <ul class="nav__list">
-                    <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
-                    <li class="nav__item"><a class="nav__link" href="catalog.html">Афиша</a></li>
-                    <li class="nav__item"><a class="nav__link" href="collection.html" aria-current="page">Мои билеты (Корзина)</a></li>
-                    <li class="nav__item"><a class="nav__link" href="checkout.html">Оформление заказа</a></li>
-                    <li class="nav__item"><a class="nav__link" href="registration.html">Регистрация</a></li>
-                </ul>
-            </nav>
-        </header>
-
-        <main class="main layout__main">
-            <p id="network-loading" role="status" hidden>Загрузка данных…</p>
-            <div id="network-error" role="alert" hidden>
-                <p id="network-error-text"></p>
-                <span id="network-retry" hidden>
-                    <button class="button button--primary" type="button">Повторить загрузку</button>
-                </span>
-            </div>
-            <section class="cart">
-                <h2 class="cart__title">Ваша корзина билетов</h2>
-
-                <p id="cart-empty">Корзина пуста. <a href="catalog.html">Выбрать концерт</a></p>
-                <ul class="cart__list"></ul>
-                <p id="cart-status" role="status"></p>
-            </section>
-        </main>
-
-        <aside class="news layout__aside">
-            <h2 class="news__title">Электронные билеты</h2>
-            <p class="news__text">Оформленные билеты появятся в разделе «Мои заказы».</p>
-        </aside>
-
-        <footer class="footer layout__footer">
-            <p class="footer__text">&copy; 2026 TicketShow. Все права защищены.</p>
-        </footer>
-    </div>
-
-    <!-- Фиксированная панель (Вариант 9) -->
-    <div class="cart-summary">
-        <div class="cart-summary__inner">
-            <p class="cart-summary__text" aria-live="polite">Итого: 0 руб.</p>
-            <span id="cart-checkout" hidden>
-                <a class="button button--primary" href="checkout.html">Оформить заказ</a>
-            </span>
-        </div>
-    </div>
+    <div id="app"></div>
 </body>
 </html>

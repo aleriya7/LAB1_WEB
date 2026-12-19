@@ -4,85 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Оформление билета - TicketShow</title>
+    <link rel="icon" href="data:,">
     <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page">
-    <div class="layout">
-        <header class="header layout__header">
-            <h1 class="header__title">TicketShow</h1>
-            <nav class="nav" aria-label="Основное меню">
-                <ul class="nav__list">
-                    <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
-                    <li class="nav__item"><a class="nav__link" href="catalog.html">Афиша</a></li>
-                    <li class="nav__item"><a class="nav__link" href="collection.html">Мои билеты (Корзина)</a></li>
-                    <li class="nav__item"><a class="nav__link" href="checkout.html" aria-current="page">Оформление заказа</a></li>
-                    <li class="nav__item"><a class="nav__link" href="registration.html">Регистрация</a></li>
-                </ul>
-            </nav>
-        </header>
-
-        <main class="main layout__main">
-            <p id="network-loading" role="status" hidden>Загрузка данных…</p>
-            <div id="network-error" role="alert" hidden>
-                <p id="network-error-text"></p>
-                <span id="network-retry" hidden>
-                    <button class="button button--primary" type="button">Повторить загрузку</button>
-                </span>
-            </div>
-            <section class="checkout">
-                <h2 class="checkout__title">Оформление заказа</h2>
-                <p id="checkout-empty" hidden>Корзина пуста. <a href="catalog.html">Выбрать концерт</a></p>
-                <p id="checkout-status" role="status"></p>
-
-                <div id="checkout-purchase" hidden>
-                    <h3>Билеты в заказе</h3>
-                    <ul id="checkout-tickets"></ul>
-                    <p id="checkout-total"></p>
-                    <form class="form" id="checkout-form">
-                        <div class="form__field">
-                            <label class="form__label" for="fullName">ФИО зрителя:</label>
-                            <input class="form__input" type="text" id="fullName" name="fullName" required minlength="5" placeholder="Иванов Иван Иванович">
-                        </div>
-
-                        <div class="form__field">
-                            <label class="form__label" for="emailAddr">Электронная почта:</label>
-                            <input class="form__input" type="email" id="emailAddr" name="emailAddr" required placeholder="example@mail.ru">
-                        </div>
-
-                        <div class="form__field">
-                            <label class="form__label" for="phone">Контактный телефон (11 цифр):</label>
-                            <input class="form__input" type="tel" id="phone" name="phone" required pattern="[0-9]{11}" placeholder="89001234567">
-                        </div>
-
-                        <div class="form__field">
-                            <label class="form__label" for="comments">Комментарий к заказу:</label>
-                            <textarea class="form__textarea" id="comments" name="comments" rows="4" maxlength="300" placeholder="Напишите ваши пожелания..."></textarea>
-                        </div>
-
-                        <label class="form__checkbox-item">
-                            <input type="checkbox" id="rulesAccept" name="rulesAccept" required>
-                            Я проверил данные заказа
-                        </label>
-
-                        <button class="button button--primary form__submit" type="submit">Оформить заказ</button>
-                    </form>
-                </div>
-
-                <section id="order-history" hidden>
-                    <h3>Мои заказы</h3>
-                    <div id="order-list"></div>
-                </section>
-            </section>
-        </main>
-
-        <aside class="news layout__aside">
-            <h2 class="news__title">Учебная покупка</h2>
-            <p class="news__text">После оформления электронные билеты сохраняются на учебном сервере. Деньги не списываются.</p>
-        </aside>
-
-        <footer class="footer layout__footer">
-            <p class="footer__text">&copy; 2026 TicketShow. Все права защищены.</p>
-        </footer>
-    </div>
+    <div id="app"></div>
 </body>
 </html>
