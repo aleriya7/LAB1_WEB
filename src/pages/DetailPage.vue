@@ -3,21 +3,26 @@ import { ref, computed, onMounted, onUnmounted } from 'vue';
 import BaseButton from '../components/BaseButton.vue';
 import NetworkStatus from '../components/NetworkStatus.vue';
 import { getEvents, getOrders } from '../js/api.js';
-import { readCartTickets, getPurchasedTickets, saveStoredList, ticketStorageKey, orderStorageKey } from '../js/storage.js';
+import { getPurchasedTickets, ticketStorageKey, orderStorageKey } from '../js/storage.js';
+
+const props = defineProps({
+    cart: { type: Array, required: true },
+    ticketLimit: { type: Number, required: true },
+    cartMessage: { type: String, default: '' }
+});
+const emit = defineEmits(['select-ticket', 'sync-purchased']);
 
 const concert = ref(null);
 const purchased = ref([]);
-const localTickets = ref([]);
 const loading = ref(false);
 const error = ref('');
-const status = ref('');
 const missing = ref(false);
 
 const rows = computed(() => {
     if (!concert.value) return [];
     const event = concert.value;
     const unavailable = event.unavailableSeats || [];
-    const occupied = purchased.value.concat(localTickets.value);
+    const occupied = purchased.value.concat(props.cart);
     const count = event.availableSeats + unavailable.length;
     const result = [];
 
@@ -40,7 +45,7 @@ async function loadDetail() {
     try {
         const events = await getEvents();
         purchased.value = getPurchasedTickets(await getOrders());
-        localTickets.value = readCartTickets(purchased.value);
+        emit('sync-purchased', purchased.value);
         const eventId = new URLSearchParams(window.location.search).get('id');
         concert.value = events.find((item) => item.id === Number(eventId === null ? 1 : eventId)) || null;
         missing.value = !concert.value;
@@ -52,29 +57,20 @@ async function loadDetail() {
     }
 }
 
-function addTicket(seat) {
-    const event = concert.value;
-    const tickets = readCartTickets(purchased.value);
-    if (seat.booked || tickets.some((ticket) => ticket.eventId === event.id && ticket.seat === seat.number)) {
-        localTickets.value = tickets;
-        return;
-    }
+const limitReached = computed(() => props.cart.length >= props.ticketLimit);
 
-    tickets.push({
+function addTicket(seat) {
+    if (seat.booked || limitReached.value) return;
+
+    const event = concert.value;
+    emit('select-ticket', {
         eventId: event.id, artist: event.artist, date: event.date, venue: event.venue,
         row: seat.row, seat: seat.number, price: event.basePrice
     });
-    if (!saveStoredList(ticketStorageKey, tickets)) {
-        status.value = 'Не удалось добавить билет в корзину.';
-        return;
-    }
-    localTickets.value = tickets;
-    status.value = 'Ряд ' + seat.row + ', место ' + seat.number + ' добавлено в корзину.';
 }
 
 function updateFromStorage(event) {
     if (event.key === ticketStorageKey || event.key === orderStorageKey) {
-        status.value = '';
         loadDetail();
     }
 }
@@ -106,6 +102,7 @@ onUnmounted(() => window.removeEventListener('storage', updateFromStorage));
                 <h3 class="event-detail__subtitle">Билеты и схема зала</h3>
                 <p v-if="free">Свободных мест: {{ free }}. Цена билета: {{ concert.basePrice }} руб.</p>
                 <p v-else>Все билеты на это мероприятие закончились.</p>
+                <p v-if="limitReached" class="limit-message">В одном заказе можно оформить не более 6 билетов.</p>
                 <div class="hall-map" role="group" aria-label="Схема мест">
                     <p class="hall-map__stage">Сцена</p>
                     <div class="hall-map__rows">
@@ -113,7 +110,7 @@ onUnmounted(() => window.removeEventListener('storage', updateFromStorage));
                              role="group" :aria-label="'Ряд ' + (index + 1)">
                             <button v-for="seat in row" :key="seat.number" type="button"
                                     class="hall-map__seat" :data-id="seat.number"
-                                    :disabled="seat.booked || loading"
+                                    :disabled="seat.booked || loading || limitReached"
                                     :aria-label="'Ряд ' + seat.row + ', место ' + seat.number + (seat.booked ? ', занято' : ', свободно')"
                                     @click="addTicket(seat)">
                                 <span>{{ seat.number }}</span>
@@ -122,7 +119,7 @@ onUnmounted(() => window.removeEventListener('storage', updateFromStorage));
                         </div>
                     </div>
                 </div>
-                <p role="status">{{ status }}</p>
+                <p role="status">{{ cartMessage }}</p>
                 <BaseButton href="collection.html">Перейти в корзину</BaseButton>
             </section>
         </article>

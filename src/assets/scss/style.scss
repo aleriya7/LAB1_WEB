@@ -389,3 +389,16 @@ select:focus-visible, textarea:focus-visible {
   border-left: 4px solid #a31515;
   color: #a31515;
 }
+
+.limit-message {
+  padding: $spacing-sm;
+  color: #a31515;
+  background: #fff1ef;
+  border-left: 4px solid #a31515;
+  border-radius: $radius;
+}
+
+.form__error {
+  margin: 0;
+  color: #a31515;
+}
