@@ -19,7 +19,7 @@ const props = defineProps({
 const emit = defineEmits(['select-ticket']);
 
 const soldOut = computed(() => props.isSoldOut || props.ticketsLeft === 0);
-const detailLink = computed(() => 'detail.html?id=' + props.id);
+const detailLink = computed(() => ({ name: 'detail', params: { id: props.id } }));
 </script>
 
 <template>
@@ -37,14 +37,14 @@ const detailLink = computed(() => 'detail.html?id=' + props.id);
         <p class="event-card__info">Жанр: {{ genre }}</p>
         <p class="event-card__info">Базовая цена: {{ basePrice }} руб.</p>
         <p class="event-card__info">Свободных мест: {{ ticketsLeft }}</p>
-        <BaseButton :href="detailLink" :disabled="soldOut"
+        <BaseButton :to="detailLink" :disabled="soldOut"
                     :aria-label="'Подробнее и купить билет: ' + artist"
                     class="event-card__link">
             Подробнее и купить билет
         </BaseButton>
         <BaseButton variant="secondary" :disabled="soldOut || limitReached"
                     @click="emit('select-ticket', id)">В корзину</BaseButton>
-        <a v-if="soldOut" :href="detailLink">Подробнее о концерте</a>
+        <RouterLink v-if="soldOut" :to="detailLink">Подробнее о концерте</RouterLink>
     </article>
 </template>
 

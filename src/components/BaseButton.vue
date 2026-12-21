@@ -1,16 +1,16 @@
 <script setup>
 defineProps({
     variant: { type: String, default: 'primary' },
-    href: { type: String, default: '' },
+    to: { type: [String, Object], default: '' },
     type: { type: String, default: 'button' },
     disabled: { type: Boolean, default: false }
 });
 </script>
 
 <template>
-    <a v-if="href && !disabled" :href="href" class="button" :class="'button--' + variant">
+    <RouterLink v-if="to && !disabled" :to="to" class="button" :class="'button--' + variant">
         <slot />
-    </a>
+    </RouterLink>
     <button v-else :type="type" :disabled="disabled" class="button" :class="'button--' + variant">
         <slot />
     </button>

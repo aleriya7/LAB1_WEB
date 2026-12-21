@@ -1,5 +1,13 @@
 import { createApp } from 'vue';
+import { createPinia } from 'pinia';
+import router from './router/index.js';
+import { useTicketCartStore, subscribeCart } from './stores/collection.js';
 import './assets/scss/style.scss';
 import App from './App.vue';
 
-createApp(App).mount('#app');
+const app = createApp(App);
+app.use(createPinia());
+app.use(router);
+
+subscribeCart(useTicketCartStore());
+app.mount('#app');

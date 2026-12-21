@@ -1,23 +1,23 @@
 <script setup>
 import { ref } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useTicketCartStore } from '../stores/collection.js';
 import BaseButton from './BaseButton.vue';
 
 defineProps({
-    title: { type: String, required: true },
-    currentPage: { type: String, required: true },
-    cart: { type: Array, required: true },
-    totals: { type: Object, required: true },
-    ticketLimit: { type: Number, required: true }
+    title: { type: String, required: true }
 });
 
+const cartStore = useTicketCartStore();
+const { items: cart, totals, ticketLimit } = storeToRefs(cartStore);
 const cartOpen = ref(false);
 
 const links = [
-    { href: 'index.html', text: 'Главная' },
-    { href: 'catalog.html', text: 'Афиша' },
-    { href: 'collection.html', text: 'Мои билеты (Корзина)' },
-    { href: 'checkout.html', text: 'Оформление заказа' },
-    { href: 'registration.html', text: 'Регистрация' }
+    { to: '/', text: 'Главная' },
+    { to: '/catalog', text: 'Афиша' },
+    { to: '/collection', text: 'Мои билеты (Корзина)' },
+    { to: '/checkout', text: 'Оформление заказа' },
+    { to: '/registration', text: 'Регистрация' }
 ];
 </script>
 
@@ -30,11 +30,10 @@ const links = [
         </div>
         <nav class="nav" aria-label="Основное меню">
             <ul class="nav__list">
-                <li v-for="link in links" :key="link.href" class="nav__item">
-                    <a class="nav__link" :href="link.href"
-                       :aria-current="currentPage === link.href ? 'page' : null">
+                <li v-for="link in links" :key="link.to" class="nav__item">
+                    <RouterLink class="nav__link" :to="link.to">
                         {{ link.text }}
-                    </a>
+                    </RouterLink>
                 </li>
             </ul>
         </nav>
@@ -52,7 +51,7 @@ const links = [
             <p><strong>Итого: {{ totals.total }} руб.</strong></p>
             <p v-if="totals.count >= ticketLimit" class="limit-message">Достигнут лимит билетов.</p>
             <div class="header__cart-actions">
-                <BaseButton href="collection.html">Перейти в корзину</BaseButton>
+                <BaseButton to="/collection">Перейти в корзину</BaseButton>
                 <BaseButton variant="secondary" @click="cartOpen = false">Закрыть</BaseButton>
             </div>
         </section>
@@ -113,7 +112,7 @@ const links = [
     border-radius: $radius;
     transition: background-color $transition;
 
-    &:hover, &[aria-current="page"] {
+    &:hover, &.router-link-exact-active {
         background-color: #f0e4f7;
         color: $color-primary-dark;
     }
